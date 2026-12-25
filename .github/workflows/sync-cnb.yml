@@ -19,6 +19,8 @@ jobs:
         uses: actions/checkout@v4
         with:
           fetch-depth: 0
+          # tag 推送事件时默认签出 tag（分离 HEAD，无 main 分支可推），固定签出 main
+          ref: main
       - name: Fetch all tags
         run: git fetch origin --tags --force
       - name: 'Push main and tags to CNB mirror'
